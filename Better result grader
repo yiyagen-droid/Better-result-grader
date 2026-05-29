@@ -1,0 +1,44 @@
+subjects = []
+full_marks = []
+marks = []
+pass_marks = []
+
+passed = {}
+failed = {}
+
+a = int(input("How many tests did you have? "))
+
+for i in range(a):
+    print(f"\nTest {i + 1}:")
+    subject = input("\n What subject was it? ")
+    total = int(input(" What was it out of? "))
+    mark = int(input(" How many marks did you get? "))
+    pass_mark = int(input(" What was the pass percentage? (only enter numbers) "))
+
+    subjects.append(subject)
+    full_marks.append(total)
+    marks.append(mark)
+    pass_marks.append(pass_mark)
+
+for i in range(len(subjects)):
+    percentage = round(marks[i] / full_marks[i] * 100, 1)
+    if percentage >= pass_marks[i]:
+        passed[subjects[i]] = percentage
+    else:
+        failed[subjects[i]] = percentage
+
+print(f"You passed {len(passed)} out of {len(subjects)} tests:\n")
+if len(passed) > 0:
+    for passed_test in passed:
+        print(f"You passed {passed_test} with {passed[passed_test]}%")
+
+          
+print(f"You failed {len(failed)} out of {len(subjects)} tests:\n")
+if len(failed) > 0:
+    for failed_test in failed:
+        print(f"You failed {failed_test} with {failed[failed_test]}%")
+
+if len(passed) == 0:
+    print("\nYou failed everything.")
+if len(failed) == 0:
+    print("\nYou passed everything!")
